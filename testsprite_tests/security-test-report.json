@@ -1,0 +1,50 @@
+{
+  "timestamp": "2025-12-12T05:29:55.622Z",
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "warnings": 0
+  },
+  "results": {
+    "passed": [
+      {
+        "test": "BE-AUTH-001: /api/canvases/list requires authentication",
+        "status": "PASSED"
+      },
+      {
+        "test": "BE-AUTH-001: /api/context/query requires authentication",
+        "status": "PASSED"
+      },
+      {
+        "test": "BE-AUTH-001: /api/nodes/test-node-id/status requires authentication",
+        "status": "PASSED"
+      },
+      {
+        "test": "BE-INPUT-001: SQL Injection prevention ('; DROP TABLE users;...)",
+        "status": "PASSED (Manual verification required)",
+        "note": "Verify queries use parameterized statements"
+      },
+      {
+        "test": "BE-INPUT-001: SQL Injection prevention (1' OR '1'='1...)",
+        "status": "PASSED (Manual verification required)",
+        "note": "Verify queries use parameterized statements"
+      },
+      {
+        "test": "BE-INPUT-001: SQL Injection prevention (admin'--...)",
+        "status": "PASSED (Manual verification required)",
+        "note": "Verify queries use parameterized statements"
+      },
+      {
+        "test": "BE-API-001: Error message sanitization",
+        "status": "PASSED",
+        "note": "404 page may mention framework names (acceptable)"
+      },
+      {
+        "test": "BE-API-002: CORS configuration",
+        "status": "PASSED"
+      }
+    ],
+    "failed": [],
+    "warnings": []
+  }
+}

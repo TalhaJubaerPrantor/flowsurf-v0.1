@@ -1,0 +1,84 @@
+name: Deploy to GCP Cloud Run
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+    paths:
+      - 'gcp/**'
+      - '.github/workflows/deploy-gcp.yml'
+  workflow_dispatch:
+
+env:
+  PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  REGION: us-east4
+  REGISTRY: us-east4-docker.pkg.dev
+
+jobs:
+  deploy-services:
+    name: Deploy GCP Services
+    runs-on: ubuntu-latest
+    
+    permissions:
+      contents: read
+      id-token: write
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+      
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+      
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker ${{ env.REGISTRY }}
+      
+      - name: Build and Push Kreuzberg
+        run: |
+          cd gcp/kreuzberg
+          docker build -t ${{ env.REGISTRY }}/${{ env.PROJECT_ID }}/cloud-run-images/kreuzberg-service:${{ github.sha }} .
+          docker push ${{ env.REGISTRY }}/${{ env.PROJECT_ID }}/cloud-run-images/kreuzberg-service:${{ github.sha }}
+      
+      - name: Deploy Kreuzberg to Cloud Run
+        run: |
+          gcloud run deploy kreuzberg-service \
+            --image ${{ env.REGISTRY }}/${{ env.PROJECT_ID }}/cloud-run-images/kreuzberg-service:${{ github.sha }} \
+            --region ${{ env.REGION }} \
+            --memory 4Gi \
+            --cpu 2 \
+            --timeout 300 \
+            --max-instances 10 \
+            --min-instances 0 \
+            --allow-unauthenticated \
+            --set-env-vars="OCR_BACKEND=tesseract"
+      
+      - name: Build and Push LightRAG
+        run: |
+          cd gcp
+          # Copy shared files to lightrag context before building
+          cp supabase_pgvector.py graphiti_kg_builder.py unified_query_router.py lightrag/
+          cd lightrag
+          docker build -t ${{ env.REGISTRY }}/${{ env.PROJECT_ID }}/cloud-run-images/lightrag-service:${{ github.sha }} .
+          docker push ${{ env.REGISTRY }}/${{ env.PROJECT_ID }}/cloud-run-images/lightrag-service:${{ github.sha }}
+      
+      - name: Deploy LightRAG to Cloud Run
+        run: |
+          gcloud run deploy lightrag-service \
+            --image ${{ env.REGISTRY }}/${{ env.PROJECT_ID }}/cloud-run-images/lightrag-service:${{ github.sha }} \
+            --region ${{ env.REGION }} \
+            --memory 4Gi \
+            --cpu 2 \
+            --timeout 300 \
+            --max-instances 10 \
+            --min-instances 0 \
+            --allow-unauthenticated \
+            --set-secrets="OPENAI_API_KEY=openai-api-key:latest,SUPABASE_URL=supabase-url:latest,SUPABASE_SERVICE_ROLE_KEY=supabase-service-role-key:latest"
+
+

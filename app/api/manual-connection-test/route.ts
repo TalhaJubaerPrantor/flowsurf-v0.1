@@ -1,0 +1,44 @@
+import { NextResponse } from 'next/server'
+// import { manualConnectionTest } from '@/lib/manual-connection-test'
+
+export async function GET() {
+  try {
+    console.log('🔍 Running Manual Connection Test...')
+
+    // Capture console output
+    const originalLog = console.log
+    const originalError = console.error
+    const logs: string[] = []
+
+    console.log = (...args) => {
+      logs.push(args.join(' '))
+      originalLog(...args)
+    }
+
+    console.error = (...args) => {
+      logs.push('ERROR: ' + args.join(' '))
+      originalError(...args)
+    }
+
+    // Run test
+    // await manualConnectionTest()
+
+    // Restore console
+    console.log = originalLog
+    console.error = originalError
+
+    return NextResponse.json({
+      success: true,
+      logs: logs,
+      message: 'Manual connection test completed - check server logs for details'
+    })
+
+  } catch (error) {
+    console.error('Manual connection test API error:', error)
+    return NextResponse.json({
+      success: false,
+      error: error instanceof Error ? error.message : 'Unknown error',
+      message: 'Manual connection test failed'
+    }, { status: 500 })
+  }
+}

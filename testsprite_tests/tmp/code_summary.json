@@ -1,0 +1,350 @@
+{
+  "tech_stack": [
+    "TypeScript",
+    "Next.js 15",
+    "React 19",
+    "PostgreSQL",
+    "Supabase",
+    "pgvector",
+    "React Flow",
+    "OpenAI GPT-4",
+    "Gemini API",
+    "Tailwind CSS",
+    "Inngest",
+    "Python 3.10+",
+    "Docling",
+    "LlamaIndex",
+    "Mem0",
+    "Redis",
+    "Node.js"
+  ],
+  "features": [
+    {
+      "name": "Canvas Editor",
+      "description": "Main visual canvas editor component with drag-and-drop nodes, connections, and canvas management",
+      "files": [
+        "components/CanvasEditor.tsx",
+        "components/CustomNodes.tsx",
+        "components/CustomEdge.tsx",
+        "components/nodes/CanvasNode.tsx"
+      ]
+    },
+    {
+      "name": "AI Chat System",
+      "description": "Intelligent AI chat with document context, streaming responses, and conversation memory",
+      "files": [
+        "app/api/chat/stream/route.ts",
+        "components/ExpandedChatNodeContent.tsx",
+        "lib/services/intelligent-rag-service.ts",
+        "lib/services/intelligent-rag-service-SIMPLIFIED.ts"
+      ]
+    },
+    {
+      "name": "Intelligent RAG Service",
+      "description": "Advanced RAG system with semantic search, hybrid retrieval, query expansion, and context orchestration",
+      "files": [
+        "lib/services/intelligent-rag-service.ts",
+        "lib/services/intelligent-rag-service-SIMPLIFIED.ts",
+        "lib/services/hybrid-search-service.ts",
+        "lib/services/context-orchestrator.ts",
+        "lib/services/query-expansion.ts",
+        "lib/services/hyde-service.ts",
+        "lib/services/contextual-compressor.ts"
+      ]
+    },
+    {
+      "name": "Document Processing",
+      "description": "Document parsing, chunking, embedding generation, and storage for PDF, DOCX, PPTX, XLSX files",
+      "files": [
+        "lib/services/document-processor.ts",
+        "lib/services/docling-client.ts",
+        "lib/services/llamaindex-document-processor.ts",
+        "app/api/process-document/route.ts",
+        "components/FileUploadWithProcessing.tsx",
+        "components/DocumentProcessingStatus.tsx"
+      ]
+    },
+    {
+      "name": "Context Routing",
+      "description": "Weighted BFS graph traversal for context ball expansion with semantic and structural signals",
+      "files": [
+        "lib/services/context-routing-service.ts",
+        "lib/services/graph-indexing-service.ts",
+        "lib/services/graph-community-service.ts"
+      ]
+    },
+    {
+      "name": "Memory Management",
+      "description": "Conversation memory, intent classification, message enrichment, and unified memory orchestration",
+      "files": [
+        "lib/services/unified-memory.ts",
+        "lib/services/memory-orchestrator.ts",
+        "lib/services/intent-classifier.ts",
+        "lib/services/message-enrichment.ts",
+        "lib/services/mem0-memory-service.ts",
+        "lib/services/mem0-chat-integration.ts",
+        "lib/memory/hybrid-memory.ts",
+        "lib/memory/redis-memory.ts"
+      ]
+    },
+    {
+      "name": "Canvas Management",
+      "description": "Canvas CRUD operations, event sourcing, history tracking, and canvas sharing",
+      "files": [
+        "lib/actions/canvas.ts",
+        "lib/actions/canvas-events.ts",
+        "lib/actions/canvas-nodes.ts",
+        "lib/actions/canvas-sharing.ts",
+        "app/api/canvases/list/route.ts",
+        "app/api/canvas-events/[canvasId]/route.ts",
+        "components/CanvasHistoryPanel.tsx"
+      ]
+    },
+    {
+      "name": "File Storage",
+      "description": "File upload, storage management, and Supabase storage integration",
+      "files": [
+        "lib/actions/file-storage.ts",
+        "lib/actions/document-processing.ts",
+        "app/api/connected-files/[chatNodeId]/route.ts"
+      ]
+    },
+    {
+      "name": "Focus Mode",
+      "description": "Focus mode feature for isolated node editing and viewing",
+      "files": [
+        "components/FocusModeContainer.tsx",
+        "components/FocusModeHeader.tsx",
+        "components/FocusModeBreadcrumb.tsx",
+        "components/NodeHeaderWithFocusIcons.tsx"
+      ]
+    },
+    {
+      "name": "PDF Viewer",
+      "description": "Advanced PDF viewing with page navigation, search, and fullscreen support",
+      "files": [
+        "components/BetterPDFViewer.tsx",
+        "components/PDFPage.tsx",
+        "lib/services/client-pdf-extractor.ts"
+      ]
+    },
+    {
+      "name": "Node Management",
+      "description": "Node creation, editing, deletion, and interaction features",
+      "files": [
+        "components/NodeCardSelector.tsx",
+        "components/NodeHoverActions.tsx",
+        "components/NodeManagementSidebar.tsx",
+        "components/NodePreview.tsx",
+        "components/NodeExpansionOverlays.tsx",
+        "lib/hooks/useNodeActions.ts",
+        "lib/hooks/useChildNodeCreator.ts"
+      ]
+    },
+    {
+      "name": "Context Visualization",
+      "description": "Graph context visualization, provenance tracking, and edge weight controls",
+      "files": [
+        "components/context/GraphContextVisualization.tsx",
+        "components/context/ContextProvenanceModal.tsx",
+        "components/context/EdgeWeightControls.tsx",
+        "components/context/ContextSourceBadge.tsx",
+        "components/ContextPreview.tsx",
+        "app/api/context/provenance/[queryId]/route.ts"
+      ]
+    },
+    {
+      "name": "Search and Query",
+      "description": "Search functionality with embeddings, query classification, and hybrid search",
+      "files": [
+        "lib/services/query-classifier.ts",
+        "lib/services/query-expander.ts",
+        "app/api/context/query/route.ts",
+        "app/api/query/route.ts"
+      ]
+    },
+    {
+      "name": "Reranking and Scoring",
+      "description": "Advanced reranking services using Cohere and custom scoring algorithms",
+      "files": [
+        "lib/services/reranker.ts",
+        "lib/services/advanced-reranker.ts",
+        "lib/services/mmr-diversity.ts",
+        "lib/services/weighted-context-fusion.ts"
+      ]
+    },
+    {
+      "name": "Entity Extraction",
+      "description": "Entity extraction, coreference resolution, and entity graph construction",
+      "files": [
+        "lib/services/entity-extraction-service.ts",
+        "lib/services/entity-graph-service.ts",
+        "lib/services/coreference-resolution-service.ts"
+      ]
+    },
+    {
+      "name": "Semantic Chunking",
+      "description": "Intelligent document chunking with semantic topic detection",
+      "files": [
+        "lib/services/semantic-chunker.ts",
+        "lib/services/client-chunking.ts"
+      ]
+    },
+    {
+      "name": "Caching Services",
+      "description": "Multi-layer caching for embeddings, RAG queries, and context",
+      "files": [
+        "lib/services/cache-service.ts",
+        "lib/services/rag-cache-service.ts",
+        "lib/services/context-cache-service.ts"
+      ]
+    },
+    {
+      "name": "Web Search",
+      "description": "Web search integration using OpenAI's web_search tool",
+      "files": [
+        "lib/services/web-search-service.ts",
+        "app/api/prompt-execute/route.ts"
+      ]
+    },
+    {
+      "name": "Voice Input",
+      "description": "Voice input and audio transcription features",
+      "files": [
+        "components/VoiceInput.tsx",
+        "app/api/transcribe-audio/route.ts",
+        "app/api/parse-voice-command/route.ts"
+      ]
+    },
+    {
+      "name": "Bookmarks",
+      "description": "Bookmark management and organization",
+      "files": [
+        "lib/actions/bookmarks.ts",
+        "components/BookmarksSidebar.tsx",
+        "components/BookmarkSelectionMenu.tsx"
+      ]
+    },
+    {
+      "name": "Sharing and Collaboration",
+      "description": "Canvas sharing, shared canvas viewer, and collaboration features",
+      "files": [
+        "components/ShareModal.tsx",
+        "components/SharedCanvasViewer.tsx",
+        "lib/actions/canvas-sharing.ts"
+      ]
+    },
+    {
+      "name": "Import/Export",
+      "description": "Canvas import/export functionality and Notion integration",
+      "files": [
+        "components/ImportExportButtons.tsx",
+        "components/NotionImportModal.tsx",
+        "lib/actions/canvas-imports.ts",
+        "lib/actions/notion-actions.ts",
+        "app/api/auth/notion/login/route.ts",
+        "app/api/webhooks/notion/route.ts"
+      ]
+    },
+    {
+      "name": "Authentication",
+      "description": "User authentication, authorization, and profile management",
+      "files": [
+        "lib/actions/auth.ts",
+        "app/auth/callback/notion/route.ts",
+        "components/UserProfileModal.tsx",
+        "app/admin/security/route.ts"
+      ]
+    },
+    {
+      "name": "UI Components",
+      "description": "Reusable UI components including buttons, dialogs, cards, and form elements",
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/dialog.tsx",
+        "components/ui/card.tsx",
+        "components/ui/badge.tsx",
+        "components/ui/tabs.tsx",
+        "components/ui/select.tsx",
+        "components/ui/slider.tsx",
+        "components/ui/scroll-area.tsx",
+        "components/ui/sidebar.tsx",
+        "components/ui/tooltip.tsx",
+        "components/ui/use-toast.tsx"
+      ]
+    },
+    {
+      "name": "Theme Management",
+      "description": "Dark/light theme switching and theme provider",
+      "files": [
+        "components/ThemeProvider.tsx",
+        "components/ThemeToggle.tsx",
+        "components/FloatingThemeButton.tsx"
+      ]
+    },
+    {
+      "name": "Custom Hooks",
+      "description": "Custom React hooks for PDF chat, RAG queries, context management, and node actions",
+      "files": [
+        "lib/hooks/usePDFChat.ts",
+        "lib/hooks/useInMemoryRAGQuery.ts",
+        "lib/hooks/useEnhancedContext.ts",
+        "lib/hooks/useSimpleContext.ts",
+        "lib/hooks/useNodeActions.ts",
+        "lib/hooks/useChildNodeCreator.ts"
+      ]
+    },
+    {
+      "name": "Gemini Integration",
+      "description": "Google Gemini API integration for AI features and file search",
+      "files": [
+        "lib/services/gemini-integrated-service.ts",
+        "lib/services/gemini-file-search-service.ts",
+        "app/api/gemini-query/route.ts"
+      ]
+    },
+    {
+      "name": "Background Jobs",
+      "description": "Inngest integration for background processing and async tasks",
+      "files": [
+        "lib/inngest/functions.ts",
+        "app/api/inngest/route.ts"
+      ]
+    },
+    {
+      "name": "Analytics and Monitoring",
+      "description": "Usage analytics, RAG metrics, and performance monitoring",
+      "files": [
+        "lib/services/usage-analytics.ts",
+        "lib/services/rag-metrics.ts",
+        "lib/services/rag-pipeline-timer.ts",
+        "lib/analytics/analytics.ts",
+        "app/api/usage/summary/route.ts"
+      ]
+    },
+    {
+      "name": "Session Management",
+      "description": "Session management and state handling",
+      "files": [
+        "lib/services/session-manager.ts"
+      ]
+    },
+    {
+      "name": "RAG Evaluation",
+      "description": "RAG evaluation using RAGAS framework",
+      "files": [
+        "lib/services/ragas-evaluator.ts"
+      ]
+    },
+    {
+      "name": "Admin Features",
+      "description": "Admin panel for access logs, security threats, and system management",
+      "files": [
+        "app/api/admin/access-logs/route.ts",
+        "app/api/admin/threats/route.ts",
+        "app/admin/security/route.ts"
+      ]
+    }
+  ]
+}
+

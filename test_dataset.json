@@ -1,0 +1,77 @@
+[
+    {
+        "question": "What specific physical requirement was necessary for applicants to join the Red-Headed League?",
+        "ground_truth": "Applicants were required to be sound in body and mind, above the age of twenty-one, and possess real, bright, blazing, fiery red hair.",
+        "evolution_type": "simple"
+    },
+    {
+        "question": "Why did Vincent Spaulding agree to work for Jabez Wilson for half the market wages?",
+        "ground_truth": "Spaulding agreed to half wages to secure the position at the pawnbroker's shop, which gave him access to the premises necessary for his criminal plans.",
+        "evolution_type": "reasoning"
+    },
+    {
+        "question": "What task was Jabez Wilson assigned to perform during his hours at the League's office?",
+        "ground_truth": "Jabez Wilson was assigned to copy out the 'Encyclopaedia Britannica,' starting with the letter A, from ten o'clock until two o'clock.",
+        "evolution_type": "simple"
+    },
+    {
+        "question": "How did Sherlock Holmes deduce that Jabez Wilson had performed manual labor?",
+        "ground_truth": "Holmes observed that Wilson's right hand was a size larger than his left with more developed muscles, indicating he had worked with it.",
+        "evolution_type": "reasoning"
+    },
+    {
+        "question": "What was the true motive behind the creation of the Red-Headed League?",
+        "ground_truth": "The League was a lure created to ensure Jabez Wilson was absent from his shop for several hours a day, allowing the criminals to dig a tunnel from his cellar.",
+        "evolution_type": "reasoning"
+    },
+    {
+        "question": "What message did Jabez Wilson find on the door of the office on October 9, 1890?",
+        "ground_truth": "He found a piece of cardboard stating 'THE RED-HEADED LEAGUE IS DISSOLVED'.",
+        "evolution_type": "simple"
+    },
+    {
+        "question": "Why did Sherlock Holmes tap his stick on the pavement outside the pawnbroker's shop?",
+        "ground_truth": "Holmes tapped the pavement to determine by the sound whether the cellar stretched out in front of the house or behind it.",
+        "evolution_type": "reasoning"
+    },
+    {
+        "question": "Who is the assistant Vincent Spaulding revealed to be?",
+        "ground_truth": "Vincent Spaulding is revealed to be John Clay, a notorious murderer, thief, smasher, and forger.",
+        "evolution_type": "simple"
+    },
+    {
+        "question": "What physical evidence did Holmes look for on the assistant's trousers?",
+        "ground_truth": "Holmes looked for worn, wrinkled, and stained knees on the trousers, which would indicate hours spent kneeling and burrowing.",
+        "evolution_type": "reasoning"
+    },
+    {
+        "question": "Who accompanied Sherlock Holmes and Dr. Watson to the bank vault?",
+        "ground_truth": "They were accompanied by Peter Jones, an official police agent, and Mr. Merryweather, the chairman of the bank directors.",
+        "evolution_type": "simple"
+    },
+    {
+        "question": "Why did the criminals choose Saturday night to execute the robbery?",
+        "ground_truth": "Saturday night was chosen because it would provide them with two days to escape before the robbery could be discovered on Monday morning.",
+        "evolution_type": "reasoning"
+    },
+    {
+        "question": "What valuable item was stored in the crates within the bank's cellar?",
+        "ground_truth": "The crates contained 30,000 napoleons of French gold bullion borrowed from the Bank of France.",
+        "evolution_type": "simple"
+    },
+    {
+        "question": "How did Holmes determine that Jabez Wilson had previously been in China?",
+        "ground_truth": "Holmes identified a fish tattoo on Wilson's wrist that was unique to China and observed a Chinese coin hanging from his watch-chain.",
+        "evolution_type": "reasoning"
+    },
+    {
+        "question": "Where did the tunnel dug by the criminals lead to?",
+        "ground_truth": "The tunnel led from the cellar of Jabez Wilson's pawnbroking business to the cellar of the City branch of the City and Suburban Bank.",
+        "evolution_type": "simple"
+    },
+    {
+        "question": "What excuse did the assistant give for spending so much time in the cellar?",
+        "ground_truth": "The assistant claimed he was developing photographs in the cellar.",
+        "evolution_type": "simple"
+    }
+]

@@ -1,0 +1,585 @@
+@import "tailwindcss";
+@import "reactflow/dist/style.css";
+@import "tw-animate-css";
+@import "katex/dist/katex.min.css";
+@import "./jodit-custom.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Geist, sans-serif;
+  --font-mono: Geist Mono, monospace;
+  --font-caveat: var(--font-caveat), "Caveat", cursive;
+  --font-outfit: var(--font-outfit), "Outfit", sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-serif: Georgia, serif;
+  --radius: 0.5rem;
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+  --tracking-normal: var(--tracking-normal);
+  --shadow-2xl: var(--shadow-2xl);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-md: var(--shadow-md);
+  --shadow: var(--shadow);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-2xs: var(--shadow-2xs);
+  --spacing: var(--spacing);
+  --letter-spacing: var(--letter-spacing);
+  --shadow-offset-y: var(--shadow-offset-y);
+  --shadow-offset-x: var(--shadow-offset-x);
+  --shadow-spread: var(--shadow-spread);
+  --shadow-blur: var(--shadow-blur);
+  --shadow-opacity: var(--shadow-opacity);
+  --color-shadow-color: var(--shadow-color);
+  --color-destructive-foreground: var(--destructive-foreground);
+}
+
+/* Hide React Flow attribution */
+.react-flow__attribution {
+  display: none !important;
+}
+
+.react-flow__handle {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  border-width: 2px !important;
+  transition: opacity 150ms ease !important;
+  background-color: #22c55e !important;
+  border-color: #15803d !important;
+}
+
+.react-flow__handle.source {
+  background-color: #22c55e !important;
+  border-color: #15803d !important;
+}
+
+.react-flow__handle.target {
+  background-color: #22c55e !important;
+  border-color: #15803d !important;
+}
+
+/* Red color for top target connectors - override default green */
+.react-flow__handle-top.target {
+  background-color: #ef4444 !important;
+  border-color: #dc2626 !important;
+}
+
+.react-flow__handle-connecting,
+.react-flow__handle-valid {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+}
+
+.react-flow__handle-left {
+  left: -10px !important;
+}
+
+.react-flow__handle-right {
+  right: -10px !important;
+}
+
+.react-flow__handle-top {
+  top: -12px !important;
+  z-index: 300 !important;
+}
+
+.react-flow__handle-bottom {
+  bottom: -10px !important;
+}
+
+[data-connecting="false"] .react-flow__node:not(:hover) .react-flow__handle {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Always show top handles */
+[data-connecting="false"]
+  .react-flow__node:not(:hover)
+  .react-flow__handle-top {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Show all handles when connecting/dragging an edge */
+[data-connecting="true"] .react-flow__node .react-flow__handle {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+[data-connecting="true"] .react-flow__handle {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3) !important;
+  /* Use width/height instead of transform: scale to preserve positioning transforms */
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+}
+
+.react-flow__node-default {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Allow text selection within node content areas */
+.react-flow__node textarea,
+.react-flow__node input,
+.react-flow__node [contenteditable],
+.react-flow__node .textLayer,
+.react-flow__node .prose-custom,
+.react-flow__node .markdown-content,
+.react-flow__node .chat-message,
+.react-flow__node .note-content,
+.react-flow__node pre,
+.react-flow__node code {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  cursor: text !important;
+}
+
+/* Prevent text selection during box selection on the canvas */
+.react-flow__pane {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+}
+
+/* Allow text selection in the selection box itself */
+.react-flow__selection {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(0 0% 3.9%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(0 0% 3.9%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(0 0% 3.9%);
+  --primary: hsl(0 0% 9%);
+  --primary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(0 0% 96.1%);
+  --secondary-foreground: hsl(0 0% 9%);
+  --muted: hsl(0 0% 96.1%);
+  --muted-foreground: hsl(0 0% 45.1%);
+  --accent: hsl(0 0% 96.1%);
+  --accent-foreground: hsl(0 0% 9%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(0 0% 89.8%);
+  --input: hsl(0 0% 89.8%);
+  --ring: hsl(0 0% 3.9%);
+  --chart-1: hsl(12 76% 61%);
+  --chart-2: hsl(173 58% 39%);
+  --chart-3: hsl(197 37% 24%);
+  --chart-4: hsl(43 74% 66%);
+  --chart-5: hsl(27 87% 67%);
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 5.3% 26.1%);
+  --sidebar-primary: hsl(240 5.9% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 4.8% 95.9%);
+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --font-sans: Geist, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Geist Mono, monospace;
+  --font-caveat: var(--font-caveat);
+  --font-outfit: var(--font-outfit);
+  --shadow-color: hsl(0 0% 0%);
+  --shadow-opacity: 0.18;
+  --shadow-blur: 2px;
+  --shadow-spread: 0px;
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 1px;
+  --letter-spacing: 0em;
+  --spacing: 0.25rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.09);
+  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.09);
+  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.18),
+    0px 1px 2px -1px hsl(0 0% 0% / 0.18);
+  --shadow: 0px 1px 2px 0px hsl(0 0% 0% / 0.18),
+    0px 1px 2px -1px hsl(0 0% 0% / 0.18);
+  --shadow-md: 0px 1px 2px 0px hsl(0 0% 0% / 0.18),
+    0px 2px 4px -1px hsl(0 0% 0% / 0.18);
+  --shadow-lg: 0px 1px 2px 0px hsl(0 0% 0% / 0.18),
+    0px 4px 6px -1px hsl(0 0% 0% / 0.18);
+  --shadow-xl: 0px 1px 2px 0px hsl(0 0% 0% / 0.18),
+    0px 8px 10px -1px hsl(0 0% 0% / 0.18);
+  --shadow-2xl: 0px 1px 2px 0px hsl(0 0% 0% / 0.45);
+  --tracking-normal: 0em;
+}
+
+.dark {
+  --background: hsl(0 0% 3.9%);
+  --foreground: hsl(0 0% 98%);
+  --card: hsl(0 0% 3.9%);
+  --card-foreground: hsl(0 0% 98%);
+  --popover: hsl(0 0% 3.9%);
+  --popover-foreground: hsl(0 0% 98%);
+  --primary: hsl(0 0% 98%);
+  --primary-foreground: hsl(0 0% 9%);
+  --secondary: hsl(0 0% 14.9%);
+  --secondary-foreground: hsl(0 0% 98%);
+  --muted: hsl(0 0% 14.9%);
+  --muted-foreground: hsl(0 0% 63.9%);
+  --accent: hsl(0 0% 14.9%);
+  --accent-foreground: hsl(0 0% 98%);
+  --destructive: hsl(0 62.8% 30.6%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(0 0% 14.9%);
+  --input: hsl(0 0% 14.9%);
+  --ring: hsl(0 0% 83.1%);
+  --chart-1: hsl(220 70% 50%);
+  --chart-2: hsl(160 60% 45%);
+  --chart-3: hsl(30 80% 55%);
+  --chart-4: hsl(280 65% 60%);
+  --chart-5: hsl(340 75% 55%);
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+  --radius: 0.5rem;
+  --font-sans: Geist, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Geist Mono, monospace;
+  --font-caveat: var(--font-caveat);
+  --font-outfit: var(--font-outfit);
+  --shadow-color: hsl(0 0% 0%);
+  --shadow-opacity: 0.18;
+  --shadow-blur: 2px;
+  --shadow-spread: 0px;
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 1px;
+  --letter-spacing: 0em;
+  --spacing: 0.25rem;
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.09);
+  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.09);
+  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.18),
+    0px 1px 2px -1px hsl(0 0% 0% / 0.18);
+  --shadow: 0px 1px 2px 0px hsl(0 0% 0% / 0.18),
+    0px 1px 2px -1px hsl(0 0% 0% / 0.18);
+  --shadow-md: 0px 1px 2px 0px hsl(0 0% 0% / 0.18),
+    0px 2px 4px -1px hsl(0 0% 0% / 0.18);
+  --shadow-lg: 0px 1px 2px 0px hsl(0 0% 0% / 0.18),
+    0px 4px 6px -1px hsl(0 0% 0% / 0.18);
+  --shadow-xl: 0px 1px 2px 0px hsl(0 0% 0% / 0.18),
+    0px 8px 10px -1px hsl(0 0% 0% / 0.18);
+  --shadow-2xl: 0px 1px 2px 0px hsl(0 0% 0% / 0.45);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    letter-spacing: var(--tracking-normal);
+  }
+}
+
+/* Custom Markdown Styling for Chat Responses */
+.prose-custom {
+  color: #1f2937;
+  line-height: 1.7;
+}
+
+.prose-custom table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.prose-custom thead {
+  background-color: #f9fafb;
+}
+
+.prose-custom th {
+  padding: 0.75rem 1.5rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #111827;
+  border-bottom: 2px solid #d1d5db;
+}
+
+.prose-custom td {
+  padding: 1rem 1.5rem;
+  font-size: 0.875rem;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.prose-custom tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.prose-custom tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+/* Code styling */
+.prose-custom code {
+  background-color: #fdf2f8;
+  color: #be185d;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  border: 1px solid #fce7f3;
+}
+
+.prose-custom pre {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.prose-custom pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+  border: none;
+  font-size: 0.875rem;
+}
+
+/* KaTeX math rendering */
+.prose-custom .katex {
+  font-size: 1.1em;
+}
+
+.prose-custom .katex-display {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Lists */
+.prose-custom ul,
+.prose-custom ol {
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.prose-custom li {
+  margin: 0.5rem 0;
+}
+
+/* Links */
+.prose-custom a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-decoration-color: #93c5fd;
+  transition: all 0.2s;
+}
+
+.prose-custom a:hover {
+  color: #1e40af;
+  text-decoration-color: #2563eb;
+}
+
+/* Blockquotes */
+.prose-custom blockquote {
+  border-left: 4px solid #3b82f6;
+  padding-left: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  margin: 1.5rem 0;
+  background-color: #eff6ff;
+  border-radius: 0 0.375rem 0.375rem 0;
+  font-style: italic;
+  color: #1e40af;
+}
+
+.textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  transform-origin: 0 0;
+  pointer-events: auto !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+}
+
+.textLayer span {
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0 0;
+  pointer-events: auto;
+  /* Make text color match background so it's invisible but selectable */
+  color: rgba(0, 0, 0, 0.01) !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+}
+
+/* PDF Text Selection - Light Mode - Vibrant Purple highlight */
+.textLayer span::selection,
+.textLayer::selection,
+.textLayer *::selection {
+  background-color: rgba(147, 51, 234, 0.65) !important;
+  background: rgba(147, 51, 234, 0.65) !important;
+}
+
+.textLayer span::-moz-selection,
+.textLayer::-moz-selection,
+.textLayer *::-moz-selection {
+  background-color: rgba(147, 51, 234, 0.65) !important;
+  background: rgba(147, 51, 234, 0.65) !important;
+}
+
+/* PDF Text Selection - Dark Mode - Bright Golden Yellow highlight */
+.dark .textLayer span::selection,
+.dark .textLayer::selection,
+.dark .textLayer *::selection {
+  background-color: rgba(250, 204, 21, 0.75) !important;
+  background: rgba(250, 204, 21, 0.75) !important;
+}
+
+.dark .textLayer span::-moz-selection,
+.dark .textLayer::-moz-selection,
+.dark .textLayer *::-moz-selection {
+  background-color: rgba(250, 204, 21, 0.75) !important;
+  background: rgba(250, 204, 21, 0.75) !important;
+}
+
+/* ==========================================
+   Clickable Citation Styles
+   ========================================== */
+
+/* Citation link base styling */
+.citation-link {
+  display: inline;
+  cursor: pointer;
+  color: #3b82f6;
+  background-color: rgba(59, 130, 246, 0.1);
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-weight: 500;
+  font-size: 0.85em;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  border-bottom: 1px dotted #3b82f6;
+}
+
+.citation-link:hover {
+  background-color: rgba(59, 130, 246, 0.25);
+  color: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+.citation-link:active {
+  transform: translateY(0);
+  background-color: rgba(59, 130, 246, 0.35);
+}
+
+/* Dark mode citation styling */
+.dark .citation-link {
+  color: #60a5fa;
+  background-color: rgba(96, 165, 250, 0.15);
+  border-bottom-color: #60a5fa;
+}
+
+.dark .citation-link:hover {
+  background-color: rgba(96, 165, 250, 0.3);
+  color: #93c5fd;
+}
+
+/* Citation highlight animation */
+@keyframes citation-pulse {
+  0% {
+    background-color: rgba(250, 204, 21, 0.3);
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.4);
+  }
+  50% {
+    background-color: rgba(250, 204, 21, 0.5);
+    box-shadow: 0 0 0 4px rgba(250, 204, 21, 0);
+  }
+  100% {
+    background-color: rgba(250, 204, 21, 0.3);
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0);
+  }
+}
+
+/* Source item highlight state */
+.source-item-highlight {
+  animation: citation-pulse 1.5s ease-in-out;
+  background-color: rgba(250, 204, 21, 0.2) !important;
+  border-left: 3px solid #facc15 !important;
+}
+
+.dark .source-item-highlight {
+  background-color: rgba(250, 204, 21, 0.15) !important;
+}
+
+/* Citation container ensures click events propagate correctly */
+.citation-container {
+  position: relative;
+}

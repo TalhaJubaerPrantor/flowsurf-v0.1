@@ -1,0 +1,477 @@
+{
+  "testPlan": {
+    "name": "FlowSurf End-to-End Security Tests",
+    "description": "Comprehensive security testing for frontend and backend covering authentication, authorization, RLS, rate limiting, and common vulnerabilities",
+    "version": "1.0.0",
+    "scope": "frontend_and_backend"
+  },
+  "frontendSecurityTests": [
+    {
+      "category": "Authentication",
+      "tests": [
+        {
+          "id": "FE-AUTH-001",
+          "name": "Unauthenticated access to protected routes",
+          "description": "Verify unauthenticated users are redirected to login",
+          "target": "/canvas",
+          "expectedBehavior": "Redirect to /auth",
+          "priority": "high"
+        },
+        {
+          "id": "FE-AUTH-002",
+          "name": "Sign up form validation",
+          "description": "Test email and password validation on sign up",
+          "target": "/auth",
+          "testCases": [
+            "Empty email",
+            "Invalid email format",
+            "Weak password (< 6 chars)",
+            "Valid credentials"
+          ],
+          "priority": "high"
+        },
+        {
+          "id": "FE-AUTH-003",
+          "name": "OAuth redirect security",
+          "description": "Verify OAuth redirect URLs are properly validated",
+          "target": "/api/auth/notion/login",
+          "expectedBehavior": "Redirect to valid OAuth provider",
+          "priority": "medium"
+        },
+        {
+          "id": "FE-AUTH-004",
+          "name": "Session persistence",
+          "description": "Verify session persists across page refreshes",
+          "target": "All protected routes",
+          "expectedBehavior": "Session maintained",
+          "priority": "high"
+        },
+        {
+          "id": "FE-AUTH-005",
+          "name": "Logout functionality",
+          "description": "Verify logout clears session and redirects",
+          "target": "/auth/signout",
+          "expectedBehavior": "Session cleared, redirect to home",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "category": "Input Validation",
+      "tests": [
+        {
+          "id": "FE-INPUT-001",
+          "name": "XSS prevention in chat input",
+          "description": "Test that script tags are sanitized",
+          "target": "Chat input fields",
+          "testCases": [
+            "<script>alert('xss')</script>",
+            "javascript:alert('xss')",
+            "<img src=x onerror=alert('xss')>"
+          ],
+          "expectedBehavior": "Scripts sanitized, no execution",
+          "priority": "critical"
+        },
+        {
+          "id": "FE-INPUT-002",
+          "name": "SQL injection prevention in search",
+          "description": "Verify SQL injection attempts are handled",
+          "target": "Search/query inputs",
+          "testCases": [
+            "'; DROP TABLE users; --",
+            "1' OR '1'='1",
+            "admin'--"
+          ],
+          "expectedBehavior": "Input treated as literal string",
+          "priority": "critical"
+        },
+        {
+          "id": "FE-INPUT-003",
+          "name": "File upload validation",
+          "description": "Test file type and size restrictions",
+          "target": "File upload component",
+          "testCases": [
+            "Malicious .exe file",
+            "Oversized file (>10MB)",
+            "Valid PDF file"
+          ],
+          "expectedBehavior": "Only valid files accepted",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "category": "Authorization",
+      "tests": [
+        {
+          "id": "FE-AUTHZ-001",
+          "name": "Canvas ownership access",
+          "description": "Verify users can only access their own canvases",
+          "target": "/canvas/[id]",
+          "testCases": [
+            "Access own canvas",
+            "Access another user's canvas ID"
+          ],
+          "expectedBehavior": "Only own canvas accessible",
+          "priority": "critical"
+        },
+        {
+          "id": "FE-AUTHZ-002",
+          "name": "Admin panel access",
+          "description": "Verify only authorized users can access admin panel",
+          "target": "/admin/security",
+          "expectedBehavior": "Unauthorized users blocked",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "category": "Data Exposure",
+      "tests": [
+        {
+          "id": "FE-DATA-001",
+          "name": "Sensitive data in client bundle",
+          "description": "Verify API keys and secrets not exposed",
+          "target": "Client-side JavaScript",
+          "expectedBehavior": "No secrets in bundle",
+          "priority": "critical"
+        },
+        {
+          "id": "FE-DATA-002",
+          "name": "User data leakage",
+          "description": "Verify user data not exposed to other users",
+          "target": "All API responses",
+          "expectedBehavior": "Only authorized data returned",
+          "priority": "high"
+        }
+      ]
+    }
+  ],
+  "backendSecurityTests": [
+    {
+      "category": "Authentication",
+      "tests": [
+        {
+          "id": "BE-AUTH-001",
+          "name": "API authentication checks",
+          "description": "Verify all protected API routes require authentication",
+          "targets": [
+            "/api/canvases/list",
+            "/api/chat/stream",
+            "/api/context/query",
+            "/api/nodes/[nodeId]/status"
+          ],
+          "method": "GET/POST",
+          "expectedBehavior": "401 Unauthorized without auth",
+          "priority": "critical"
+        },
+        {
+          "id": "BE-AUTH-002",
+          "name": "Rate limiting on auth endpoints",
+          "description": "Verify rate limiting prevents brute force attacks",
+          "target": "/api/auth endpoints",
+          "testCases": [
+            "5 requests within 1 minute",
+            "6th request should be rate limited"
+          ],
+          "expectedBehavior": "Rate limit after 5 requests",
+          "priority": "high"
+        },
+        {
+          "id": "BE-AUTH-003",
+          "name": "Password hashing",
+          "description": "Verify passwords are hashed with bcrypt",
+          "target": "User registration",
+          "expectedBehavior": "Passwords hashed, not stored plaintext",
+          "priority": "critical"
+        },
+        {
+          "id": "BE-AUTH-004",
+          "name": "Email confirmation enforcement",
+          "description": "Verify unconfirmed emails cannot access protected routes",
+          "target": "Protected API routes",
+          "expectedBehavior": "Unconfirmed users blocked",
+          "priority": "high"
+        },
+        {
+          "id": "BE-AUTH-005",
+          "name": "OAuth callback validation",
+          "description": "Verify OAuth callbacks validate state and tokens",
+          "target": "/api/auth/callback/notion",
+          "expectedBehavior": "Invalid callbacks rejected",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "category": "Authorization",
+      "tests": [
+        {
+          "id": "BE-AUTHZ-001",
+          "name": "Row Level Security (RLS) enforcement",
+          "description": "Verify RLS policies prevent cross-user data access",
+          "targets": [
+            "canvases table",
+            "canvas_nodes table",
+            "document_embeddings table"
+          ],
+          "testCases": [
+            "User A accessing User B's canvas",
+            "User A accessing User B's nodes",
+            "User A accessing User B's embeddings"
+          ],
+          "expectedBehavior": "RLS blocks unauthorized access",
+          "priority": "critical"
+        },
+        {
+          "id": "BE-AUTHZ-002",
+          "name": "Canvas ownership validation",
+          "description": "Verify API routes check canvas ownership",
+          "target": "/api/canvas-events/[canvasId]",
+          "expectedBehavior": "Only owner can access",
+          "priority": "critical"
+        },
+        {
+          "id": "BE-AUTHZ-003",
+          "name": "Admin endpoint protection",
+          "description": "Verify admin endpoints require proper authorization",
+          "targets": [
+            "/api/admin/access-logs",
+            "/api/admin/threats"
+          ],
+          "expectedBehavior": "Only authorized admins can access",
+          "priority": "high"
+        },
+        {
+          "id": "BE-AUTHZ-004",
+          "name": "File storage access control",
+          "description": "Verify file access respects user boundaries",
+          "target": "Supabase Storage",
+          "expectedBehavior": "Users can only access their own files",
+          "priority": "critical"
+        }
+      ]
+    },
+    {
+      "category": "Input Validation",
+      "tests": [
+        {
+          "id": "BE-INPUT-001",
+          "name": "Server-side validation with Zod",
+          "description": "Verify all inputs validated with Zod schemas",
+          "targets": [
+            "Sign up",
+            "Sign in",
+            "Password reset"
+          ],
+          "expectedBehavior": "Invalid inputs rejected",
+          "priority": "high"
+        },
+        {
+          "id": "BE-INPUT-002",
+          "name": "SQL injection prevention",
+          "description": "Verify parameterized queries used",
+          "target": "All database queries",
+          "testCases": [
+            "'; DROP TABLE users; --",
+            "1' OR '1'='1",
+            "UNION SELECT * FROM users"
+          ],
+          "expectedBehavior": "Injection attempts fail safely",
+          "priority": "critical"
+        },
+        {
+          "id": "BE-INPUT-003",
+          "name": "File upload security",
+          "description": "Verify file uploads validated and sanitized",
+          "target": "/api/process-document",
+          "testCases": [
+            "Malicious file types",
+            "Oversized files",
+            "Path traversal attempts (../../../etc/passwd)"
+          ],
+          "expectedBehavior": "Only valid files processed",
+          "priority": "critical"
+        },
+        {
+          "id": "BE-INPUT-004",
+          "name": "NoSQL injection prevention",
+          "description": "Verify JSON inputs validated",
+          "target": "API endpoints accepting JSON",
+          "expectedBehavior": "Malicious JSON rejected",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "category": "API Security",
+      "tests": [
+        {
+          "id": "BE-API-001",
+          "name": "CORS configuration",
+          "description": "Verify CORS properly configured",
+          "target": "All API routes",
+          "expectedBehavior": "Only allowed origins can access",
+          "priority": "high"
+        },
+        {
+          "id": "BE-API-002",
+          "name": "API key protection",
+          "description": "Verify API keys not exposed in responses",
+          "target": "All API responses",
+          "expectedBehavior": "No secrets in responses",
+          "priority": "critical"
+        },
+        {
+          "id": "BE-API-003",
+          "name": "Error message sanitization",
+          "description": "Verify errors don't leak sensitive info",
+          "target": "All error responses",
+          "expectedBehavior": "Generic error messages, no stack traces",
+          "priority": "medium"
+        },
+        {
+          "id": "BE-API-004",
+          "name": "Request size limits",
+          "description": "Verify request size limits enforced",
+          "target": "All API endpoints",
+          "expectedBehavior": "Oversized requests rejected",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "category": "Session Security",
+      "tests": [
+        {
+          "id": "BE-SESSION-001",
+          "name": "Session token validation",
+          "description": "Verify session tokens validated on each request",
+          "target": "All authenticated endpoints",
+          "expectedBehavior": "Invalid tokens rejected",
+          "priority": "high"
+        },
+        {
+          "id": "BE-SESSION-002",
+          "name": "Session expiration",
+          "description": "Verify sessions expire after inactivity",
+          "target": "Session management",
+          "expectedBehavior": "Expired sessions invalidated",
+          "priority": "medium"
+        },
+        {
+          "id": "BE-SESSION-003",
+          "name": "CSRF protection",
+          "description": "Verify CSRF tokens validated for state-changing operations",
+          "target": "POST/PUT/DELETE endpoints",
+          "expectedBehavior": "CSRF tokens validated",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "category": "Data Security",
+      "tests": [
+        {
+          "id": "BE-DATA-001",
+          "name": "PII data encryption",
+          "description": "Verify sensitive data encrypted at rest",
+          "target": "Database storage",
+          "expectedBehavior": "PII encrypted",
+          "priority": "high"
+        },
+        {
+          "id": "BE-DATA-002",
+          "name": "Share token security",
+          "description": "Verify share tokens are cryptographically random",
+          "target": "/api/canvas-sharing",
+          "expectedBehavior": "Tokens unguessable, 16+ characters",
+          "priority": "high"
+        },
+        {
+          "id": "BE-DATA-003",
+          "name": "Password protection on shares",
+          "description": "Verify password-protected shares use bcrypt",
+          "target": "Shared canvas access",
+          "expectedBehavior": "Passwords hashed with bcrypt",
+          "priority": "high"
+        }
+      ]
+    },
+    {
+      "category": "Webhook Security",
+      "tests": [
+        {
+          "id": "BE-WEBHOOK-001",
+          "name": "Webhook signature validation",
+          "description": "Verify webhook signatures validated",
+          "target": "/api/webhooks/notion",
+          "expectedBehavior": "Invalid signatures rejected",
+          "priority": "high"
+        },
+        {
+          "id": "BE-WEBHOOK-002",
+          "name": "Webhook replay prevention",
+          "description": "Verify webhooks can't be replayed",
+          "target": "All webhook endpoints",
+          "expectedBehavior": "Duplicate requests ignored",
+          "priority": "medium"
+        }
+      ]
+    },
+    {
+      "category": "Threat Detection",
+      "tests": [
+        {
+          "id": "BE-THREAT-001",
+          "name": "Brute force detection",
+          "description": "Verify system detects brute force attempts",
+          "target": "/api/admin/threats",
+          "expectedBehavior": "Multiple failed attempts flagged",
+          "priority": "high"
+        },
+        {
+          "id": "BE-THREAT-002",
+          "name": "Security alert generation",
+          "description": "Verify security alerts sent for suspicious activity",
+          "target": "/api/webhooks/security-alert",
+          "expectedBehavior": "Alerts triggered for threats",
+          "priority": "medium"
+        }
+      ]
+    }
+  ],
+  "testExecution": {
+    "frontend": {
+      "browser": "chromium",
+      "viewport": { "width": 1280, "height": 720 },
+      "timeout": 30000
+    },
+    "backend": {
+      "baseUrl": "http://localhost:3000",
+      "timeout": 10000,
+      "retries": 2
+    }
+  },
+  "testData": {
+    "testUsers": [
+      {
+        "email": "test-user-1@example.com",
+        "password": "TestPassword123!",
+        "role": "user"
+      },
+      {
+        "email": "test-user-2@example.com",
+        "password": "TestPassword456!",
+        "role": "user"
+      }
+    ],
+    "testCanvases": [
+      {
+        "id": "test-canvas-1",
+        "owner": "test-user-1@example.com"
+      }
+    ]
+  }
+}
+

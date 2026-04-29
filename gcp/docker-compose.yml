@@ -1,0 +1,34 @@
+services:
+
+  # LightRAG Service
+  lightrag:
+    build:
+      context: ./lightrag
+    ports:
+      - "8002:8002"
+    environment:
+      - PORT=8002
+      - LIGHTRAG_WORKING_DIR=/app/lightrag/data
+    env_file:
+      - ../.env.local
+    volumes:
+      - .:/app  # Mount entire gcp directory so imports can find modules
+      - lightrag_data:/app/lightrag/data
+    working_dir: /app/lightrag  # Set working directory to lightrag folder
+    command: uvicorn main:app --host 0.0.0.0 --port 8002 --reload
+
+  # Kreuzberg Service (Extraction)
+  kreuzberg:
+    build:
+      context: ./kreuzberg
+    ports:
+      - "8003:8003"
+    environment:
+      - PORT=8003
+      - OCR_BACKEND=tesseract
+    volumes:
+      - ./kreuzberg:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8003 --reload
+
+volumes:
+  lightrag_data:

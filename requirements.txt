@@ -1,0 +1,21 @@
+# Python dependencies for LlamaParse
+llama-cloud-services>=0.6.61
+
+# Mem0 Service
+Flask==3.0.0
+Flask-CORS==4.0.0
+python-dotenv==1.0.1
+requests>=2.32.2,<3.0.0
+mem0ai==1.0.0
+
+# Docling Service
+fastapi>=0.104.1
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+pydantic>=2.5.0
+httpx>=0.25.1
+# docling>=2.61.0
+pytesseract>=0.3.10
+pillow>=10.3.0
+sqlalchemy>=2.0.23
+python-json-logger>=2.0.7

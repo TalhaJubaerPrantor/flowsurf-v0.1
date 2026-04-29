@@ -1,0 +1,22 @@
+{
+    "rewrites": [
+        {
+            "source": "/api/py/mem0/:path*",
+            "destination": "/api/py/mem0"
+        },
+        {
+            "source": "/api/py/docling/:path*",
+            "destination": "/api/py/docling"
+        }
+    ],
+    "functions": {
+        "api/py/mem0/index.py": {
+            "maxDuration": 60,
+            "memory": 1024
+        },
+        "api/py/docling/index.py": {
+            "maxDuration": 60,
+            "memory": 3008
+        }
+    }
+}

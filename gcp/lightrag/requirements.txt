@@ -1,0 +1,21 @@
+fastapi>=0.109.0
+uvicorn>=0.27.0
+pydantic>=2.0.0
+lightrag-hku>=1.4.9.8
+openai>=1.10.0
+tiktoken>=0.5.2
+numpy>=1.26.0
+networkx>=3.2.1
+
+# Required for 3-service architecture
+asyncpg>=0.31.0
+graphiti-core>=0.24.0
+
+# Optional vector stores (uncomment as needed)
+# faiss-cpu>=1.7.4
+# qdrant-client>=1.7.0
+# pymilvus>=2.3.0
+
+# Optional graph database (uncomment for production)
+neo4j>=5.15.0
+cohere>=5.0.0

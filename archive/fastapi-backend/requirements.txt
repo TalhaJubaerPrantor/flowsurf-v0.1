@@ -1,0 +1,31 @@
+# FastAPI Backend for RAG System
+fastapi==0.109.0
+uvicorn[standard]==0.24.0
+pydantic==2.6.0
+pydantic-settings==2.1.0
+
+# AI/ML Libraries
+openai==1.54.3
+llama-index-core==0.10.43
+llama-index-llms-openai==0.1.22
+llama-index-embeddings-openai==0.1.10
+llama-index-vector-stores-postgres==0.1.10
+llama-parse==0.4.8
+
+# Database
+asyncpg==0.29.0
+pgvector==0.2.4
+sqlalchemy[asyncio]>=2.0.25
+
+# HTTP Client
+httpx==0.25.2
+aiofiles==23.2.1
+
+# Environment
+python-dotenv==1.0.0
+
+# CORS
+fastapi-cors==0.0.6
+
+# Logging
+structlog==23.2.0
